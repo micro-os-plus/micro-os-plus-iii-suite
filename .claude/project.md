@@ -38,25 +38,27 @@ project; this suite is IIIe only.
 | `targets/architectures/aarch64` | `micro-os-plus-iii-architecture-aarch64-xpack` | `@micro-os-plus/micro-os-plus-iii-aarch64` | - | placeholder, not implemented |
 | `targets/architectures/riscv` | `micro-os-plus-iii-architecture-riscv-xpack` | `@micro-os-plus/micro-os-plus-iii-riscv` | - | placeholder, not implemented |
 | `targets/devices/qemu-cortexm` | `micro-os-plus-iii-devices-qemu-cortexm-xpack` | `@micro-os-plus/micro-os-plus-iii-devices-qemu-cortexm` | `micro-os-plus::iii-device-qemu-cortexm` | the Cortex-M devices emulated by QEMU (startup code, linker scripts); not yet used by the tests, which have their own copy in `rtos/tests/device-qemu-cortexm` |
-| `targets/devices/stm32f411ret6-cubemx` | `device-stm32f411ret6-cubemx-xpack` | `@micro-os-plus/device-stm32f411ret6-cubemx` | `micro-os-plus::stm32cubemx-*` (`cmsis`, `application`, `drivers`, `startup`) | the STM32F411RET6 device (STM32CubeMX code and SVD file); used by the µTest++ tests, and by the `nucleo-f411re` platform of `rtos/tests` |
-| `targets/devices/stm32f767zit6-cubemx` | `device-stm32f767zit6-cubemx-xpack` | `@micro-os-plus/device-stm32f767zit6-cubemx` | `micro-os-plus::stm32cubemx-*` (`cmsis`, `application`, `drivers`, `startup`) | the STM32F767ZIT6 device (STM32CubeMX code and SVD file); used by the µTest++ tests; the `nucleo-f767zi` platform of `rtos/tests` still has its own copy |
-| `targets/devices/stm32h533ret6-cubemx` | `device-stm32h533ret6-cubemx-xpack` | `@micro-os-plus/device-stm32h533ret6-cubemx` | `micro-os-plus::stm32cubemx-*` (`cmsis`, `application`, `drivers`, `startup`) | the STM32H533RET6 device (STM32CubeMX code and SVD file); used by the µTest++ tests; `rtos/tests` has no `nucleo-h533re` platform yet |
-| `targets/devices/stm32h745zit6-cubemx` | `device-stm32h745zit6-cubemx-xpack` | `@micro-os-plus/device-stm32h745zit6-cubemx` | `micro-os-plus::stm32cubemx-cm7-*` and `micro-os-plus::stm32cubemx-cm4-*` (`cmsis`, `application`, `drivers`, `startup`) | the dual-core STM32H745ZIT6 device (STM32CubeMX code and SVD file); used by the µTest++ tests; the `nucleo-h745zi` platform of `rtos/tests` still has its own copy |
+| `targets/devices/stm32f411ret6-cubemx` | `device-stm32f411ret6-cubemx-xpack` | `@micro-os-plus/device-stm32f411ret6-cubemx` | `micro-os-plus::stm32cubemx-*` (`cmsis`, `application`, `drivers`, `startup`) | the STM32F411RET6 device (STM32CubeMX code and SVD file); used by the µTest++ tests, by the `nucleo-f411re-cubemx*` platforms of `rtos/tests`, and by the CMSIS headers of `nucleo-f411re` |
+| `targets/devices/stm32f767zit6-cubemx` | `device-stm32f767zit6-cubemx-xpack` | `@micro-os-plus/device-stm32f767zit6-cubemx` | `micro-os-plus::stm32cubemx-*` (`cmsis`, `application`, `drivers`, `startup`) | the STM32F767ZIT6 device (STM32CubeMX code and SVD file); used by the µTest++ tests, by the `nucleo-f767zi-cubemx*` platforms of `rtos/tests`, and by the CMSIS headers of `nucleo-f767zi` |
+| `targets/devices/stm32h533ret6-cubemx` | `device-stm32h533ret6-cubemx-xpack` | `@micro-os-plus/device-stm32h533ret6-cubemx` | `micro-os-plus::stm32cubemx-*` (`cmsis`, `application`, `drivers`, `startup`) | the STM32H533RET6 device (STM32CubeMX code and SVD file); used by the µTest++ tests, by the `nucleo-h533re-cubemx*` platforms of `rtos/tests`, and by the CMSIS headers of `nucleo-h533re` |
+| `targets/devices/stm32h745zit6-cubemx` | `device-stm32h745zit6-cubemx-xpack` | `@micro-os-plus/device-stm32h745zit6-cubemx` | `micro-os-plus::stm32cubemx-cm7-*` and `micro-os-plus::stm32cubemx-cm4-*` (`cmsis`, `application`, `drivers`, `startup`) | the dual-core STM32H745ZIT6 device (STM32CubeMX code and SVD file); used by the µTest++ tests, by the `nucleo-h745zi-cm7-cubemx*` and `nucleo-h745zi-cm4-cubemx*` platforms of `rtos/tests`, and by the CMSIS headers of `nucleo-h745zi-cm7` and `nucleo-h745zi-cm4` |
+| `targets/devices/raspberrypi` | `micro-os-plus-iii-devices-raspberrypi-xpack` | `@micro-os-plus/micro-os-plus-iii-devices-raspberrypi` | `micro-os-plus::iii-device-raspberrypi-rp2040` and `micro-os-plus::iii-device-raspberrypi-rp2350-arm` | the Raspberry Pi devices; the RP2040 and the Arm cores of the RP2350 are ported (used by the `raspberry-pi-pico` and `raspberry-pi-pico-2-arm` platforms of `rtos/tests`, not by the `-sdk` ones); the RISC-V sources of the RP2350 are updated to µOS++ IIIe, but are not built |
 | `tests/sources` | `micro-os-plus-iii-tests-xpack` | `@micro-os-plus/micro-os-plus-iii-tests` | - | the test sources of the RTOS and of the ports |
 | `3rd-party/arm/arm-cmsis-core` | `arm-cmsis-core-xpack` | `@xpack-3rd-party/arm-cmsis-core` | `xpack-3rd-party::arm-cmsis-core` | third party; Arm CMSIS core headers |
 | `3rd-party/arm/arm-cmsis-rtos-validator` | `arm-cmsis-rtos-validator-xpack` | `@xpack-3rd-party/arm-cmsis-rtos-validator` | `xpacks::arm-cmsis-os-validator` | third party; used by the tests |
 | `3rd-party/chan/chan-fatfs` | `chan-fatfs-xpack` | `@xpack-3rd-party/chan-fatfs` | `xpacks::chan-fatfs` | third party; used by the tests |
 | `3rd-party/libucontext/libucontext` | `libucontext-xpack` | `@xpack-3rd-party/libucontext` | `xpack-3rd-party::libucontext` | third party; used by the POSIX port |
+| `3rd-party/raspberrypi/pico-sdk` | `raspberrypi-pico-sdk-xpack` | `@xpack-3rd-party/raspberrypi-pico-sdk` | - | third party; the Raspberry Pi Pico SDK; `targets/devices/raspberrypi` uses only its header files (the CMSIS stub and the register definitions); the `raspberry-pi-pico-sdk` and `raspberry-pi-pico-2-arm-sdk` platforms of `rtos/tests` also use its libraries (startup, linker script, and drivers) |
 | `3rd-party/segger/segger-rtt` | `segger-rtt-xpack` | `@xpack-segger/rtt` | `segger::rtt` | third party; used by the tests |
 | `3rd-party/segger/segger-system-view` | `segger-system-view-xpack` | `@xpack-segger/system-view` | `segger::system-view` | third party; used by the tests |
 
-The first twelve rows are the µOS++ components, which are released by
+The first thirteen rows are the µOS++ components, which are released by
 µOS++; the `3rd-party` rows are separate xPacks of third-party
 projects, which are not part of µOS++ and have their own maintenance.
 Their "used by" entries are indicative, check the dependencies of the
 RTOS and of the ports for the exact usage.
 
-The `targets/devices` folder holds five submodules, and the
+The `targets/devices` folder holds six submodules, and the
 `targets/platforms` folder is not yet populated, and is not a submodule
 (see "Layout of `targets/`").
 
@@ -93,7 +95,7 @@ the environments that µOS++ runs on, in three levels:
 | Folder | Holds | Relationship |
 | --- | --- | --- |
 | `architectures/` | the CPU and ISA support (Cortex-M, AArch32, AArch64, RISC-V, synthetic POSIX) | - |
-| `devices/` | the MCU and SoC definitions (the Cortex-M devices emulated by QEMU, and the STM32F411RET6, STM32F767ZIT6, STM32H533RET6, and STM32H745ZIT6) | N devices to 1 architecture |
+| `devices/` | the MCU and SoC definitions (the Cortex-M devices emulated by QEMU, the STM32F411RET6, STM32F767ZIT6, STM32H533RET6, and STM32H745ZIT6, and the Raspberry Pi RP2040 and RP2350) | N devices to 1 architecture |
 | `platforms/` | the environments where a device runs: a board, an emulator, or a synthetic host | N platforms to 1 device |
 
 A build has exactly one platform, which is the only mandatory generic
