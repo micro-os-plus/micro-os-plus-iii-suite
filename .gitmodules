@@ -50,6 +50,10 @@
 	path = targets/devices/stm32h745zit6-cubemx
 	url = https://github.com/micro-os-plus/device-stm32h745zit6-cubemx-xpack.git
 	branch = xpack-development
+[submodule "targets/devices/raspberrypi"]
+	path = targets/devices/raspberrypi
+	url = https://github.com/micro-os-plus/micro-os-plus-iii-devices-raspberrypi-xpack.git
+	branch = xpack-development
 [submodule "3rd-party/chan/chan-fatfs"]
 	path = 3rd-party/chan/chan-fatfs
 	url = https://github.com/xpack-3rd-party/chan-fatfs-xpack.git
@@ -73,6 +77,10 @@
 [submodule "3rd-party/arm/arm-cmsis-core"]
 	path = 3rd-party/arm/arm-cmsis-core
 	url = https://github.com/xpack-3rd-party/arm-cmsis-core-xpack.git
+	branch = xpack-development
+[submodule "3rd-party/raspberrypi/pico-sdk"]
+	path = 3rd-party/raspberrypi/pico-sdk
+	url = https://github.com/xpack-3rd-party/raspberrypi-pico-sdk-xpack.git
 	branch = xpack-development
 [submodule "tests/sources"]
 	path = tests/sources
