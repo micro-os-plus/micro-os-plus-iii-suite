@@ -44,6 +44,7 @@ project; this suite is IIIe only.
 | `targets/devices/stm32h745zit6-cubemx` | `device-stm32h745zit6-cubemx-xpack` | `@micro-os-plus/device-stm32h745zit6-cubemx` | `micro-os-plus::stm32cubemx-cm7-*` and `micro-os-plus::stm32cubemx-cm4-*` (`cmsis`, `application`, `drivers`, `startup`) | the dual-core STM32H745ZIT6 device (STM32CubeMX code and SVD file); used by the µTest++ tests, by the `nucleo-h745zi-cm7-cubemx*` and `nucleo-h745zi-cm4-cubemx*` platforms of `rtos/tests`, and by the CMSIS headers of `nucleo-h745zi-cm7` and `nucleo-h745zi-cm4` |
 | `targets/devices/raspberrypi` | `micro-os-plus-iii-devices-raspberrypi-xpack` | `@micro-os-plus/micro-os-plus-iii-devices-raspberrypi` | `micro-os-plus::iii-device-raspberrypi-rp2040` and `micro-os-plus::iii-device-raspberrypi-rp2350-arm` | the Raspberry Pi devices; the RP2040 and the Arm cores of the RP2350 are ported (used by the `raspberry-pi-pico` and `raspberry-pi-pico-2-arm` platforms of `rtos/tests`, not by the `-sdk` ones); the RISC-V sources of the RP2350 are updated to µOS++ IIIe, but are not built |
 | `tests/sources` | `micro-os-plus-iii-tests-xpack` | `@micro-os-plus/micro-os-plus-iii-tests` | - | the test sources of the RTOS and of the ports |
+| `libraries/micro-test-plus` | `micro-test-plus-xpack` | `@micro-os-plus/micro-test-plus` | `micro-os-plus::micro-test-plus` | the µTest++ testing framework, shared with µOS++ IVe; not yet used by the IIIe tests, which are to be migrated to it |
 | `3rd-party/arm/arm-cmsis-core` | `arm-cmsis-core-xpack` | `@xpack-3rd-party/arm-cmsis-core` | `xpack-3rd-party::arm-cmsis-core` | third party; Arm CMSIS core headers |
 | `3rd-party/arm/arm-cmsis-rtos-validator` | `arm-cmsis-rtos-validator-xpack` | `@xpack-3rd-party/arm-cmsis-rtos-validator` | `xpacks::arm-cmsis-os-validator` | third party; used by the tests |
 | `3rd-party/chan/chan-fatfs` | `chan-fatfs-xpack` | `@xpack-3rd-party/chan-fatfs` | `xpacks::chan-fatfs` | third party; used by the tests |
@@ -52,7 +53,7 @@ project; this suite is IIIe only.
 | `3rd-party/segger/segger-rtt` | `segger-rtt-xpack` | `@xpack-segger/rtt` | `segger::rtt` | third party; used by the tests |
 | `3rd-party/segger/segger-system-view` | `segger-system-view-xpack` | `@xpack-segger/system-view` | `segger::system-view` | third party; used by the tests |
 
-The first thirteen rows are the µOS++ components, which are released by
+The first fourteen rows are the µOS++ components, which are released by
 µOS++; the `3rd-party` rows are separate xPacks of third-party
 projects, which are not part of µOS++ and have their own maintenance.
 Their "used by" entries are indicative, check the dependencies of the
@@ -65,8 +66,9 @@ The `targets/devices` folder holds six submodules, and the
 The folder names of the submodules differ from the names of the
 repositories, which have the `micro-os-plus-iii-` prefix and the `-xpack`
 suffix (for example `micro-os-plus-iii-architecture-cortexm-xpack`);
-the STM32 device repositories (`device-stm32*-cubemx-xpack`) and the
-helper `build-helper-xpack` are not renamed. The npm package names in the
+the STM32 device repositories (`device-stm32*-cubemx-xpack`), the
+helper `build-helper-xpack`, and the µTest++ repository
+(`micro-test-plus-xpack`) are not renamed. The npm package names in the
 table are those declared by the `package.json` files of the submodules,
 and differ from the repository names. In this suite the paths are used.
 
@@ -77,6 +79,8 @@ and differ from the repository names. In this suite the paths are used.
 - `targets/architectures/*` - the architecture ports (submodules)
 - `targets/devices/*` - the device definitions (submodules)
 - `tests/sources` - the test sources (a submodule)
+- `libraries/*` - the separate µOS++ libraries used by the tests and by
+  the other submodules (submodules), for now only µTest++
 - `maintenance/` - the maintenance resources of the suite itself,
   which are not part of the µOS++ runtime: `config/` (formatter
   configuration), `scripts/` (generated common scripts, including

@@ -84,6 +84,9 @@ a separate project. All submodules track the `xpack-development` branch.
 - `tests/` - the tests of the µOS++ IIIe framework:
   - `sources` - the test sources
     ([micro-os-plus-iii-tests-xpack](https://github.com/micro-os-plus/micro-os-plus-iii-tests-xpack))
+- `libraries/` - the separate µOS++ libraries:
+  - `micro-test-plus` - the µTest++ testing framework
+    ([micro-test-plus-xpack](https://github.com/micro-os-plus/micro-test-plus-xpack))
 - `3rd-party/` - the third-party projects, packaged as xPacks, used by the
   tests and by the ports:
   - `arm/arm-cmsis-core` -
@@ -136,6 +139,7 @@ xpm link -C targets/devices/stm32h533ret6-cubemx
 xpm link -C targets/devices/stm32h745zit6-cubemx
 xpm link -C targets/devices/raspberrypi
 xpm link -C tests/sources
+xpm link -C libraries/micro-test-plus
 xpm link -C 3rd-party/arm/arm-cmsis-core
 xpm link -C 3rd-party/arm/arm-cmsis-rtos-validator
 xpm link -C 3rd-party/chan/chan-fatfs
