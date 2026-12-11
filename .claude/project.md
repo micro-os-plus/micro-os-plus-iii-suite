@@ -195,6 +195,50 @@ change; where the RTOS needs an architecture-specific implementation
 for them, it uses an explicit
 `#error "... not yet implemented for this architecture"`.
 
+## µTest++ (`libraries/micro-test-plus`)
+
+µTest++ (`@micro-os-plus/micro-test-plus`, CMake target
+`micro-os-plus::micro-test-plus`) is a C++20 testing framework of the
+µOS++ family, shared with µOS++ IVe and with other projects; it is not
+specific to IIIe, and it does not depend on the RTOS. Its rules are in
+`libraries/micro-test-plus/CLAUDE.md` and
+`libraries/micro-test-plus/.claude/project.md`, and differ from those
+of the IIIe components:
+
+- the code is in the `micro_os_plus::micro_test_plus` namespace, in the
+  IVe style (headers under `include/micro-os-plus/`, inline definitions
+  in `inlines/` folders), not in the `os::` namespaces of the RTOS;
+- it includes `<micro-os-plus/project-config.h>`, which the application
+  supplies; the IIIe tests, which supply
+  `<cmsis-plus/os-app-config.h>`, need an additional
+  `project-config.h` when they link µTest++;
+- its own tests are in `libraries/micro-test-plus/tests`, a separate
+  xpm project generated with the IVe edition of the `build-helper`
+  templates (`--micro-os-plus`), with its own platforms (native, QEMU,
+  the Nucleo boards, and the Raspberry Pi boards) and reference
+  outputs (`tests/expected/`); it installs its dependencies, including
+  the STM32 device packages, from the xPacks store or from GitHub, not
+  from the submodules of the suite;
+- it has a website (`website/`), and more skills than the IIIe
+  components (for example `footprint-benchmarks`, `led`, and
+  `nucleo-standalone-platform`).
+
+The plans for the suite are to migrate the unit tests of
+`tests/sources` to µTest++, and to use it for the unit tests of the
+other submodules; at present no IIIe component depends on it.
+
+`helpers/tests` (`build-helper`) generates both the IIIe tests
+(`rtos/tests`) and the IVe tests of µTest++. A change to the common
+templates of `build-helper`, or to the files outside the
+`_micro-os-plus-iii` folders, must be checked in both: regenerate with
+`npm run generate-tests-commons` in each `tests` folder, and build at
+least one configuration of each. In `rtos/tests`,
+`node_modules/@micro-os-plus/build-helper` is a link to `helpers/tests`;
+in `libraries/micro-test-plus/tests`, `npm install` puts a copy from
+GitHub there, which must be replaced by a link to the submodule
+(`../../../../../helpers/tests`) before regenerating, or the check
+uses the published templates, not those being changed.
+
 ## Build and test
 
 There is no build at the top level of the suite. The tests of the whole
@@ -237,13 +281,22 @@ names, the physical boards, which tests to run for which change) are in
 runs take minutes, so run them in the background when they may exceed
 the tool timeout.
 
+µTest++ is tested by its own tests, as described in
+`libraries/micro-test-plus/.claude/project.md` ("Testing"):
+
+```sh
+xpm run test -C libraries/micro-test-plus/tests          # native
+xpm run test-latest -C libraries/micro-test-plus/tests   # native and QEMU
+```
+
 ## Formatting and conventions
 
 - Each submodule has its own formatter configuration; format only the
   files you touch, with the configuration of the submodule that owns
   them. The coding conventions of the C++ code (naming, errors,
   portability, Doxygen, licence headers) are those in
-  `rtos/.claude/project.md`, and apply to the ports as well.
+  `rtos/.claude/project.md`, and apply to the ports as well; µTest++
+  has its own conventions, in `libraries/micro-test-plus/.claude/`.
 - The files of the suite itself (the Markdown files, the scripts in
   `maintenance/scripts/`) are formatted with
   `npm run format-md` and the other `format-*` actions of
