@@ -182,10 +182,18 @@ configuration, links the RTOS and exactly one architecture port. The
 contract between them is declared in the `os::rtos::port` namespace in
 `rtos/include/cmsis-plus/rtos/os-decls.h`, and each port provides:
 
-- `include/cmsis-plus/rtos/port/os-decls.h`, `os-c-decls.h`, and
-  `os-inlines.h`;
+- `include/cmsis-plus/rtos/port/os-decls.h`, `os-c-decls.h` (which also
+  defines the version of the contract, checked by the RTOS),
+  `os-inlines.h`, and `os-c-inlines.h`;
 - `src/rtos/os-core.cpp` (the non-inline port code);
-- for the POSIX port, also `src/diag/trace-posix.cpp`.
+- for the POSIX port, also `src/diag/trace-posix.cpp`;
+- for the cross builds, also the headers with the definitions included by
+  the startup files of the RTOS: `exception-handlers.h`,
+  `initialize-hardware.h`, `terminate.h`, and, optionally, `trace-itm.h`.
+
+The details are in `rtos/.claude/project.md` ("The port contract"). The
+core has no Cortex-M code; the semihosting traps, common to several
+architectures, are in the core.
 
 In the suite, the ports are the sibling folders of `rtos/` under
 `targets/architectures/`, so a change to the contract is made in the
